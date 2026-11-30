@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@theme {
-  --font-sans: 'Instrument Sans', sans-serif;
+@theme inline {
+  --font-sans: var(--instrument-sans), sans-serif;
 }
 :root {
   --paper: #f4f5ed;
@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: var(--instrument-sans), sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
@@ -363,7 +363,7 @@ textarea:focus-visible {
   align-items: center;
 }
 .search-field:focus-within {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 .search-field input {

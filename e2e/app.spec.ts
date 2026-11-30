@@ -99,7 +99,35 @@ test('merchant guidance and provenance are readable with JavaScript disabled', a
 test('combobox can be searched and selected using only the keyboard', async ({ page }) => {
   await page.goto('/');
   const input = page.getByRole('combobox', { name: 'Service or merchant' });
-  await input.focus();
+  await page.keyboard.press('Tab'); // Skip link
+  await page.keyboard.press('Tab'); // Home link
+  await page.keyboard.press('Tab');
+  await expect(input).toBeFocused();
+  const searchField = page.locator('.search-field');
+  await expect(searchField).toHaveCSS('outline-style', 'solid');
+  await expect(searchField).toHaveCSS('outline-width', '2px');
+  const contrast = await searchField.evaluate((field) => {
+    const panel = field.closest('.search-area');
+    const canvas = document.createElement('canvas');
+    const pixel = canvas.getContext('2d');
+    if (!panel || !pixel) throw new Error('Could not measure the search outline contrast.');
+    const luminance = (color: string) => {
+      pixel.fillStyle = color;
+      pixel.fillRect(0, 0, 1, 1);
+      const [red = 0, green = 0, blue = 0] = Array.from(
+        pixel.getImageData(0, 0, 1, 1).data,
+        (value) => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        },
+      );
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    };
+    const outline = luminance(getComputedStyle(field).outlineColor);
+    const background = luminance(getComputedStyle(panel).backgroundColor);
+    return (Math.max(outline, background) + 0.05) / (Math.min(outline, background) + 0.05);
+  });
+  expect(contrast).toBeGreaterThanOrEqual(3);
   await input.fill(first.legalName.slice(0, 8));
   await expect(page.getByRole('listbox')).toBeVisible();
   await input.press('ArrowDown');
@@ -241,9 +269,12 @@ test('charge helper distinguishes uncertain, duplicate, ordinary tax, and lower 
   );
 });
 
-test('share dialog creates a local PNG and returns focus after closing', async ({
+test('share dialog downloads a local PNG without native sharing and returns focus', async ({
   page,
 }, testInfo) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => false });
+  });
   await page.goto(merchantRoute);
   const trigger = page.getByRole('button', { name: 'Share this result', exact: true });
   await trigger.click();
