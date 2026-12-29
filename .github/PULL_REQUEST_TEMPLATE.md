@@ -16,4 +16,4 @@ List commands actually run and their results. Explain skipped checks.
 - [ ] No personal financial data, trackers, remote scripts or secrets introduced.
 - [ ] Documentation and assumptions updated where needed.
 
-If you find this project useful, please consider starring the repository as a small gesture of support. Stars are optional and do not affect how contributions are reviewed.
+Tell reviewers which behavior deserves a closer look or where you need help.

@@ -13,7 +13,7 @@ const en = {
   subtitle:
     'Check a service, understand Ghana’s digital VAT, and make sense of what you pay. Free, independent, and backed by official sources.',
   searchLabel: 'Service or merchant',
-  searchPlaceholder: 'Try Netflix, ChatGPT, Spotify…',
+  searchPlaceholder: 'Try Netflix, ChatGPT…',
   searchHint: 'Search by the name you know. We’ll find the legal name.',
   popular: 'POPULAR SEARCHES',
   listed: 'On the GRA list',
@@ -71,7 +71,7 @@ const tw: typeof en = {
   title: 'Wo subscriptions.\nWo sika.\nWo VAT ho nkyerɛkyerɛmu.',
   subtitle: 'Hwɛ dwumadie bi, sua Ghana digital VAT ho adeɛ, na te sika a wotua no ase.',
   searchLabel: 'Dwumadie anaa adetɔnfoɔ',
-  searchPlaceholder: 'Hwehwɛ Netflix, ChatGPT, Spotify…',
+  searchPlaceholder: 'Hwehwɛ Netflix, ChatGPT…',
   searchHint: 'Fa din a wonim no hwehwɛ.',
   popular: 'DIN A WƆHWEHWƐ NO PII',
   listed: 'Ɛwɔ GRA din no mu',
