@@ -15,6 +15,9 @@ export default function ShareCard({
   const [loading, setLoading] = useState(false);
   async function makeCard() {
     await document.fonts.ready;
+    const [pageFont] = getComputedStyle(document.body).fontFamily.split(',');
+    // The canvas has loaded the page font. Keep ordinary sans-serif for missing glyphs.
+    const fontFamily = pageFont ? `${pageFont.trim()}, sans-serif` : 'sans-serif';
     const canvas = document.createElement('canvas');
     canvas.width = 1200;
     canvas.height = 960;
@@ -23,11 +26,11 @@ export default function ShareCard({
     ctx.fillStyle = '#F7F5F0';
     ctx.fillRect(0, 0, 1200, 960);
     ctx.fillStyle = '#1A1A1A';
-    ctx.font = '600 32px "Instrument Sans",sans-serif';
+    ctx.font = `600 32px ${fontFamily}`;
     ctx.fillText('VAT Check GH', 64, 80);
-    ctx.font = '600 48px "Instrument Sans",sans-serif';
+    ctx.font = `600 48px ${fontFamily}`;
     ctx.fillText(name.length > 38 ? name.slice(0, 37) + '…' : name, 64, 176, 1072);
-    ctx.font = '400 28px "Instrument Sans",sans-serif';
+    ctx.font = `400 28px ${fontFamily}`;
     ctx.fillText(
       registered ? 'On GRA’s registered merchant list' : 'Not on this GRA list',
       64,
@@ -49,7 +52,7 @@ export default function ShareCard({
     ctx.moveTo(64, 480);
     ctx.lineTo(1136, 480);
     ctx.stroke();
-    ctx.font = '400 24px "Instrument Sans",sans-serif';
+    ctx.font = `400 24px ${fontFamily}`;
     const rows = [
       ['Example price before tax', 'GH₵100.00'],
       ['VAT 15%', 'GH₵15.00'],
@@ -63,9 +66,9 @@ export default function ShareCard({
       ctx.fillText(value ?? '', 1136, 528 + i * 48);
     });
     ctx.textAlign = 'left';
-    ctx.font = '400 56px "Instrument Sans",sans-serif';
+    ctx.font = `400 56px ${fontFamily}`;
     ctx.fillText('GH₵120.00', 64, 440);
-    ctx.font = '400 22px "Instrument Sans",sans-serif';
+    ctx.font = `400 22px ${fontFamily}`;
     ctx.fillText(`Data as of ${sourceDateLabel}. GRA FAQ Q9, Q13–15.`, 64, 760);
     ctx.fillText('Not affiliated with GRA. Not tax or legal advice.', 64, 808);
     ctx.fillText('Check official GRA guidance.', 64, 848);

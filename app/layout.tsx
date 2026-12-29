@@ -1,14 +1,25 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { Suspense } from 'react';
-import '@fontsource/instrument-sans/latin-400.css';
-
-import '@fontsource/instrument-sans/latin-600.css';
-
 import './globals.css';
 import { LanguageProvider } from '@/lib/i18n';
 import { Header, Footer } from '@/components/ui/shell';
 import Offline from '@/components/offline';
 import { SITE_URL } from '@/lib/seo';
+
+const instrumentSans = localFont({
+  src: [
+    {
+      path: '../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2',
+      weight: '400',
+    },
+    {
+      path: '../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2',
+      weight: '600',
+    },
+  ],
+  variable: '--instrument-sans',
+});
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'VAT Check GH | Your digital VAT, explained', template: '%s | VAT Check GH' },
@@ -27,12 +38,12 @@ export const metadata: Metadata = {
       },
     ],
   },
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/brand-mark.svg' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F7F5F0' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f4f5ed' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={instrumentSans.variable}>
       <body lang="en">
         <LanguageProvider>
           <a className="skip-link" href="#main">
